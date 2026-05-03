@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quad Turret: Starfall Defense</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-row top">
+        <div class="pill">Pilot: <span id="pilotName">-</span></div>
+        <div class="pill">Round <span id="roundNum">1</span>/3</div>
+        <div class="pill">Kills: <span id="kills">0</span>/<span id="targetKills">5</span></div>
+        <div class="pill danger">Shield Hits: <span id="shieldHits">0</span>/30</div>
+        <div class="pill">Score: <span id="score">0</span></div>
+      </div>
+      <div class="hud-row bottom">
+        <div id="statusText">Move mouse to aim. Click or hold space to fire.</div>
+      </div>
+      <div class="reticle">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <section id="startScreen" class="panel">
+      <div class="card">
+        <h1>Quad Turret: Starfall Defense</h1>
+        <p class="subtitle">First-person turret prototype. Defend the freighter through 3 enemy waves.</p>
+        <label for="username">Pilot username</label>
+        <input id="username" maxlength="18" placeholder="Enter callsign" />
+        <button id="startBtn">Launch Defense</button>
+        <div class="rules">
+          <strong>Mission rules</strong>
+          <p>Round 1: 5 kills · Round 2: 10 kills · Round 3: 15 kills</p>
+          <p>Enemy laser hits reduce shields. At 30 shield hits, the next enemy hit destroys your ship.</p>
+        </div>
+        <h2>Local Leaderboard</h2>
+        <ol id="leaderboard"></ol>
+      </div>
+    </section>
+
+    <section id="endScreen" class="panel hidden">
+      <div class="card">
+        <h1 id="endTitle">Mission Complete</h1>
+        <p id="endMessage"></p>
+        <div class="stat-grid">
+          <div><span id="finalScore">0</span><small>Score</small></div>
+          <div><span id="finalKills">0</span><small>Kills</small></div>
+          <div><span id="finalHits">0</span><small>Shield Hits</small></div>
+        </div>
+        <button id="restartBtn">Fly Again</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
